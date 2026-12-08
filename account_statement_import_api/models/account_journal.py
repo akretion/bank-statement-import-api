@@ -425,8 +425,7 @@ class AccountJournal(models.Model):
         #      # speedy['service_info'].get('last_success_source') == "last_update_dt"
         #      # The field is required in this case.
         #   'to_delete': True,  # if set to True (very rare), it means we should delete
-        #      # the bank statement line. If it hasn't been reconciled yet it odoo, we
-        #      # deleted it ; otherwise, we set a big warning.
+        #      # the bank statement line.
         # }
 
         method_name = f"_api_import_{speedy['service']}"
@@ -502,6 +501,7 @@ class AccountJournal(models.Model):
                         bank_statement_line = self.env[
                             "account.bank.statement.line"
                         ].browse(existing_line["id"])
+                        bank_statement_line.line_ids.remove_move_reconcile()
                         bank_statement_line.unlink()
                         continue
                     if existing_line["is_reconciled"]:
