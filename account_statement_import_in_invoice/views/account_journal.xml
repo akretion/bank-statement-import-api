@@ -15,7 +15,7 @@
                     class="oe_stat_button"
                     type="action"
                     name="%(account_bank_statement_card_action)d"
-                    icon="fa-credit-card"
+                    icon="credit_card"
                     context="{'search_default_journal_id': id}"
                     invisible="not bank_statement_card_count"
                 >

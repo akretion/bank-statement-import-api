@@ -41,7 +41,7 @@
                         string="Run Now"
                         help="Download bank statement lines via the API"
                         class="btn-link mb-1 px-0"
-                        icon="fa-refresh"
+                        icon="refresh"
                         invisible="not statement_import_api_account_id"
                     />
             </div>
@@ -76,7 +76,7 @@
                         context="{'default_feature': 'renew_auth'}"
                         string="Extend"
                         class="btn-link mb-1 px-0"
-                        icon="fa-refresh"
+                        icon="refresh"
                     />
 
     </div>
@@ -89,6 +89,7 @@
                     invisible="bank_statements_source != 'api'"
                     readonly="statement_import_api_last_success"
                     required="statement_import_api_account_id == 'api' and not statement_import_api_last_success"
+                    options="{'warning': 'future'}"
                 />
                     <field
                     name="statement_import_api_last_success"
@@ -112,7 +113,7 @@
                     class="oe_stat_button"
                     type="action"
                     name="%(account_statement_import_api_log_action)d"
-                    icon="fa-list-ul"
+                    icon="checklist"
                     string="Import Logs"
                     context="{'search_default_journal_id': id}"
                     invisible="bank_statements_source != 'api'"
@@ -139,7 +140,7 @@
             <field name="model">account.journal</field>
             <field
             name="inherit_id"
-            ref="account.account_journal_dashboard_kanban_view"
+            ref="account_bank_journal_balance.account_journal_dashboard_kanban_view"
         />
             <field name="arch" type="xml">
                     <field name="id" position="after">
@@ -190,7 +191,7 @@
                     >Statement Import Logs</a>
                         </div>
                 </xpath>
-                <xpath expr="//div[@name='latest_statement']/.." position="after">
+                <div id="bank_cash_balance_gl" position="after">
                         <div
                     class="row"
                     name="statement_import_api_balance_status"
@@ -259,12 +260,12 @@
                             type="action"
                             context="{'default_feature': 'renew_auth'}"
                             string="Extend"
-                            icon="fa-refresh"
+                            icon="refresh"
                         />
                                     </div>
                                 </div>
 
-                </xpath>
+                </div>
             </field>
     </record>
 

@@ -115,16 +115,13 @@ class AccountJournal(models.Model):
     # bank_default_account_balance (float)
     # bank_default_account_balance_str (char)
 
-    _sql_constraints = [
-        (
-            "statement_import_api_account_uniq",
-            "unique(statement_import_api_account_id)",
-            "This API bank account is already selected on another journal.",
+    _statement_import_api_account_uniq = models.UniqueIndex(
+        "(statement_import_api_account_id)",
+        "This API bank account is already selected on another journal.",
         )
-    ]
 
-    def __get_bank_statements_available_sources(self):
-        res = super().__get_bank_statements_available_sources()
+    def _get_bank_statements_available_sources(self):
+        res = super()._get_bank_statements_available_sources()
         res.insert(0, ("api", _("API")))
         return res
 
@@ -159,11 +156,11 @@ class AccountJournal(models.Model):
                 and not journal.statement_import_api_account_id
                 and journal.bank_account_id
             ):
-                acc_number = journal.bank_account_id.sanitized_acc_number
+                account_number = journal.bank_account_id.sanitized_account_number
                 for api_account in journal.statement_import_api_id.api_account_ids:
                     if (
                         api_account.account_number
-                        and api_account.account_number == acc_number
+                        and api_account.account_number == account_number
                     ):
                         statement_import_api_account_id = api_account.id
                         break
@@ -324,7 +321,7 @@ class AccountJournal(models.Model):
                 "journal_currency": journal_currency,
                 "journal_currency_code": journal_currency.name,
                 "update_hook_speeddict": update_hook_speeddict,
-                "bank_account_number": self.bank_account_id.sanitized_acc_number,
+                "bank_account_number": self.bank_account_id.sanitized_account_number,
             }
         )
 
@@ -446,7 +443,7 @@ class AccountJournal(models.Model):
             for pivot_line in result["lines"]:
                 # Update pivot_line['unique_import_id'] to have the "full" value
                 self._statement_line_import_update_unique_import_id(
-                    pivot_line, self.bank_account_id.sanitized_acc_number
+                    pivot_line, self.bank_account_id.sanitized_account_number
                 )
                 search_unique_import_ids.append(pivot_line["unique_import_id"])
                 if last_success_source == "last_update_dt":

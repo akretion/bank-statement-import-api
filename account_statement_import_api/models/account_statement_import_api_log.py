@@ -63,19 +63,11 @@ class AccountStatementImportApiLog(models.Model):
     def _gc_old_logs(self):
         """Method automatically called by the autovacuum internal data cron"""
         config_key = "account_statement_import_api.log_days"
-        days_str = (
+        days = (
             self.env["ir.config_parameter"]
             .sudo()
-            .get_param(config_key, default=str(DEFAULT_LOG_VACUUM_DAYS))
+            .get_int(config_key, default=DEFAULT_LOG_VACUUM_DAYS)
         )
-        try:
-            days = int(days_str)
-        except Exception:
-            days = DEFAULT_LOG_VACUUM_DAYS
-            logger.warning(
-                f"Failed to convert ir.config_parameter {config_key} ({days_str}) "
-                f"to integer. Using default value {days} days"
-            )
         if days < 0:
             days = DEFAULT_LOG_VACUUM_DAYS
         limit_date = fields.Datetime.now() - timedelta(days)

@@ -127,7 +127,7 @@
                     type="action"
                     context="{'default_feature': 'renew_auth'}"
                     string="Extend Authorization"
-                    icon="fa-refresh"
+                    icon="refresh"
                 />
                             <field name="auth_expiry_warn_type" column_invisible="1" />
                             <field name="last_sync_datetime" optional="hide" />

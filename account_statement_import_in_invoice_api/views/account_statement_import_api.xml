@@ -24,7 +24,7 @@
                     type="object"
                     groups="analytic.group_analytic_accounting"
                     invisible="not show_analytic_button"
-                    icon="fa-tags"
+                    icon="label"
                 >
                     <field
                         string="Analytic Accounts"
@@ -36,7 +36,7 @@
                     class="oe_stat_button"
                     name="action_view_categ_expense"
                     type="object"
-                    icon="fa-folder-open"
+                    icon="folder_open"
                     invisible="not bank_statement_expense_categ_count"
                 >
                     <field

@@ -56,16 +56,13 @@ class AccountStatementImportApiConnector(models.Model):
         readonly=True,
     )
 
-    _sql_constraints = [
-        (
-            "statement_import_api_identifier_unique",
-            "unique(statement_import_api_id, identifier)",
-            "This identifier is already used by another connector "
-            "of the same statement import API.",
-        ),
+    _statement_import_api_identifier_unique = models.UniqueIndex(
+        "(statement_import_api_id, identifier)",
+        "This identifier is already used by another connector "
+        "of the same statement import API.",
+        )
         # no unicity on (statement_import_api_id, name) because
         # the connector is created by code and we don't want to block that
-    ]
 
     @api.model
     def _selection_sync_status(self):
@@ -78,20 +75,9 @@ class AccountStatementImportApiConnector(models.Model):
 
     def _compute_auth_expiry_warn_type(self):
         config_key = "account_statement_import_api.days_before_expiry_warn"
-        warn_limit_days_str = (
-            self.env["ir.config_parameter"]
-            .sudo()
-            .get_param(config_key, default=str(DAYS_BEFORE_EXPIRY_WARN))
+        warn_limit_days = (
+            self.env["ir.config_parameter"].sudo().get_int(config_key, default=DAYS_BEFORE_EXPIRY_WARN)
         )
-        try:
-            warn_limit_days = int(warn_limit_days_str)
-        except Exception:
-            warn_limit_days = DAYS_BEFORE_EXPIRY_WARN
-            logger.warning(
-                f"Failed to convert ir.config_parameter {config_key} "
-                f"({warn_limit_days_str}) to integer. "
-                f"Using default value {warn_limit_days} days"
-            )
         if warn_limit_days < 0:
             warn_limit_days = DAYS_BEFORE_EXPIRY_WARN
         today = fields.Date.context_today(self)

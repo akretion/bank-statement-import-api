@@ -3,7 +3,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 import logging
-
+import configparser
 import pytz
 
 from odoo import _, api, fields, models, tools
@@ -90,18 +90,14 @@ class AccountStatementImportApi(models.Model):
     show_password = fields.Boolean(compute="_compute_show")
     is_aggregator = fields.Boolean(compute="_compute_show")
 
-    _sql_constraints = [
-        (
-            "name_company_uniq",
-            "unique(name, company_id)",
-            "A bank statement import API already exists with that name is this company.",
-        ),
-        (
-            "service_user_identifier_uniq",
-            "unique(service, user_identifier)",
-            "This user identifier already exists for this service.",
-        ),
-    ]
+    _name_company_uniq = models.UniqueIndex(
+        "(name, company_id)",
+        "A bank statement import API already exists with that name is this company.",
+        )
+    _service_user_identifier_uniq = models.UniqueIndex(
+        "(service, user_identifier)",
+        "This user identifier already exists for this service.",
+        )
 
     @api.model
     def _get_service_info(self):
@@ -264,17 +260,28 @@ class AccountStatementImportApi(models.Model):
             "password": self.sudo().password,
             "log_obj": self.env["account.statement.import.api.log"],
         }
+        # we load all the content of [account_statement_import_api]
+        # of the odoo server config file, so that it is easy to use in extension modules
+        config_file = tools.config.get("config")
+        if not config_file:
+            raise UserError(self.env._("Missing Odoo server config file."))
+        parser = configparser.ConfigParser()
+        parser.read(config_file)
+        if "account_statement_import_api" in parser:
+            for key, value in parser["account_statement_import_api"].items():
+                if key.startswith(f"{self.service}_"):
+                    if key in (f"{self.service}_login", f"{self.service}_password"):
+                        key = key.split('_')[-1]
+                    speedy[key] = value
         for cred in ("login", "password"):
-            if speedy["service_info"].get(cred) == "config_file":
-                cred_key = f"account_statement_import_api_{self.service}_{cred}"
-                speedy[cred] = tools.config.get(cred_key)
-                if not speedy[cred]:
-                    raise UserError(
-                        _(
-                            "Missing key '%(cred_key)s' in the Odoo server configuration file.",
-                            cred_key=cred_key,
-                        )
+            if speedy["service_info"].get(cred) == "config_file" and not speedy.get(cred):
+                cred_key = f"{self.service}_{cred}"
+                raise UserError(
+                    _(
+                        "Missing key '%(cred_key)s' in the Odoo server configuration file.",
+                        cred_key=cred_key,
                     )
+                )
         if (
             not self.env.context.get("no_check_user_identifier")
             and self.user_identifier_required

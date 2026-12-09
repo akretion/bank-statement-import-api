@@ -32,13 +32,13 @@ class AccountStatementImportApiDeleteConnector(models.TransientModel):
     @api.model
     def default_get(self, fields_list):
         res = super().default_get(fields_list)
-        if self._context.get("active_model") == "account.statement.import.api":
-            import_api_id = self._context.get("active_id")
+        if self.env.context.get("active_model") == "account.statement.import.api":
+            import_api_id = self.env.context.get("active_id")
         elif (
-            self._context.get("active_model")
+            self.env.context.get("active_model")
             == "account.statement.import.api.connector"
         ):
-            connector_id = self._context.get("active_id")
+            connector_id = self.env.context.get("active_id")
             res["connector_id"] = connector_id
             connector = self.env["account.statement.import.api.connector"].browse(
                 connector_id

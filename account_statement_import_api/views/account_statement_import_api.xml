@@ -86,7 +86,7 @@
                             type="action"
                             name="%(account_bank_journal_action)d"
                             context="{'search_default_statement_import_api_id': id}"
-                            icon="fa-newspaper-o"
+                            icon="article"
                             string="Bank Journals"
                         />
                                 <button
@@ -94,7 +94,7 @@
                             type="action"
                             name="%(account_statement_import_api.account_statement_import_api_log_action)d"
                             context="{'search_default_statement_import_api_id': id}"
-                            icon="fa-bars"
+                            icon="checklist"
                             string="Logs"
                         />
                                 <button
@@ -102,7 +102,7 @@
                             type="action"
                             name="%(account_statement_import_api.account_statement_import_api_connector_status_action)d"
                             context="{'search_default_statement_import_api_id': id}"
-                            icon="fa-history"
+                            icon="history"
                             string="Sync Status History"
                             invisible="not is_aggregator"
                         />
@@ -239,10 +239,14 @@
         >{'import_api_main_view': True, 'active_test': False}</field>
     </record>
 
+    <menuitem id="account_statement_import_api_config_menu"
+            name="Bank Statement Import"
+            parent="account.menu_finance_configuration" sequence="35"/>
+
     <menuitem
         id="account_statement_import_api_menu"
         action="account_statement_import_api_action"
-        parent="account.account_banks_menu"
+        parent="account_statement_import_api_config_menu"
         sequence="100"
     />
 

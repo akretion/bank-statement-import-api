@@ -4,7 +4,7 @@
 
 {
     "name": "Account Statement Import API",
-    "version": "18.0.3.0.0",
+    "version": "20.0.1.0.0",
     "category": "Accounting",
     "license": "AGPL-3",
     "summary": "Base module to download bank statement via an API",
@@ -16,8 +16,7 @@
         "account_bank_journal_balance",  # from github.com/akretion/odoo-usability
     ],
     "data": [
-        "security/ir.model.access.csv",
-        "security/ir_rule.xml",
+        "security/ir.access.csv",
         "wizards/account_statement_import_api_generate_url_view.xml",
         "wizards/account_statement_import_api_create_user_view.xml",
         "wizards/account_statement_import_api_delete_user_view.xml",

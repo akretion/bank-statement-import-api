@@ -4,7 +4,7 @@
 
 {
     "name": "Account Statement Import API Bridge",
-    "version": "18.0.2.0.0",
+    "version": "20.0.1.0.0",
     "category": "Accounting",
     "license": "AGPL-3",
     "summary": "Use BridgeAPI.io to download bank statement lines",

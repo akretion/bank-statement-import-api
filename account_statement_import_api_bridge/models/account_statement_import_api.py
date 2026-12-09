@@ -27,17 +27,14 @@ class AccountStatementImportApi(models.Model):
         string="Bridge API External User Identifier", readonly=True, copy=False
     )
 
-    _sql_constraints = [
-        (
-            "bridge_external_user_identifier_unique",
-            "unique(bridge_external_user_identifier)",
-            "This Bridge API external identifier is already used on other "
-            "bank statement import API.",
-        ),
-    ]
+    _bridge_external_user_identifier_unique = models.UniqueIndex(
+        "(bridge_external_user_identifier)",
+        "This Bridge API external identifier is already used on other "
+        "bank statement import API.",
+        )
 
     def init(self):
-        self._cr.execute(
+        self.env.cr.execute(
             """
             CREATE UNIQUE INDEX IF NOT EXISTS
             single_bridge_statement_import_api_per_company
@@ -62,7 +59,7 @@ class AccountStatementImportApi(models.Model):
     def _prepare_speedy(self):
         speedy = super()._prepare_speedy()
         if self.service == "bridge":
-            url = tools.config.get("account_statement_import_api_bridge_url")
+            url = speedy.get('bridge_url')
             if url:
                 url = url.strip()
                 if url.endswith("/"):

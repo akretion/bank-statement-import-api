@@ -25,8 +25,8 @@ class AccountStatementImportApiDeleteUser(models.TransientModel):
     @api.model
     def default_get(self, fields_list):
         res = super().default_get(fields_list)
-        assert self._context.get("active_model") == "account.statement.import.api"
-        import_api_id = self._context.get("active_id")
+        assert self.env.context.get("active_model") == "account.statement.import.api"
+        import_api_id = self.env.context.get("active_id")
         res["statement_import_api_id"] = import_api_id
         return res
 

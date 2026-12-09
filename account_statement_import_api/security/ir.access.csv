@@ -1,0 +1,20 @@
+id,name,model_id,group_id/id,operation,domain
+access_account_statement_import_api_full,Full access on account.statement.import.api,account.statement.import.api,account.group_account_manager,crud,
+access_account_statement_import_api_read,Read access on account.statement.import.api,account.statement.import.api,account.group_account_readonly,r,
+access_account_statement_import_api_multicompany,Multi-company rule for account.statement.import.api,account.statement.import.api,,crud,"[('company_id', 'in', company_ids)]"
+access_account_statement_import_api_log_full,Delete access on account.statement.import.api.log,account.statement.import.api.log,base.group_system,rd,
+access_account_statement_import_api_log_read,Read access on account.statement.import.api.log,account.statement.import.api.log,account.group_account_readonly,r,
+access_account_statement_import_api_log_multicompany,Multi-company rule for account.statement.import.api.log,account.statement.import.api.log,,crud,"[('company_id', 'in', company_ids)]"
+access_account_statement_import_api_account,Full access on account.statement.import.api.account,account.statement.import.api.account,account.group_account_manager,crud,
+access_account_statement_import_api_account_readonly,Readonly access on account.statement.import.api.account,account.statement.import.api.account,account.group_account_readonly,r,
+access_account_statement_import_api_account_multicompany,Multi-company rule for account.statement.import.api.account,account.statement.import.api.account,,crud,"[('company_id', 'in', company_ids)]"
+access_account_statement_import_api_connector,Full access on account.statement.import.api.connector,account.statement.import.api.connector,account.group_account_manager,crud,
+access_account_statement_import_api_connector_readonly,Readonly access on account.statement.import.api.connector,account.statement.import.api.connector,account.group_account_readonly,r,
+access_account_statement_import_api_connector_multicompany,Multi-company rule on account.statement.import.api.connector,account.statement.import.api.connector,,crud,"[('company_id', 'in', company_ids)]"
+access_account_statement_import_api_connector_status,Full access on account.statement.import.api.connector.status,account.statement.import.api.connector.status,account.group_account_manager,crd,
+access_account_statement_import_api_connector_status_readonly,Readonly access on account.statement.import.api.connector.status,account.statement.import.api.connector.status,account.group_account_readonly,r,
+access_account_statement_import_api_connector_status_multicompany,Multi-company rule on account.statement.import.api.connector.status,account.statement.import.api.connector.status,,crud,"[('company_id', 'in', company_ids)]"
+access_account_statement_import_api_generate_url,Full access on account.statement.import.api.generate.url wizard,account.statement.import.api.generate.url,account.group_account_manager,crud,
+access_account_statement_import_api_delete_connector,Full access on account.statement.import.api.delete.connector wizard,account.statement.import.api.delete.connector,account.group_account_manager,crud,
+access_account_statement_import_api_create_user,Full access on account.statement.import.api.create.user wizard,account.statement.import.api.create.user,account.group_account_manager,crud,
+access_account_statement_import_api_delete_user,Full access on account.statement.import.api.delete.user wizard,account.statement.import.api.delete.user,account.group_account_manager,crud,

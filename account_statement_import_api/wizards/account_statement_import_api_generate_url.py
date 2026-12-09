@@ -46,22 +46,22 @@ class AccountStatementImportApiGenerateUrl(models.TransientModel):
     def default_get(self, fields_list):
         res = super().default_get(fields_list)
         assert res.get("feature") in ("add_account", "manage_accounts", "renew_auth")
-        if self._context.get("active_model") == "account.statement.import.api":
-            import_api_id = self._context.get("active_id")
+        if self.env.context.get("active_model") == "account.statement.import.api":
+            import_api_id = self.env.context.get("active_id")
             import_api = self.env["account.statement.import.api"].browse(import_api_id)
         elif (
-            self._context.get("active_model")
+            self.env.context.get("active_model")
             == "account.statement.import.api.connector"
         ):
-            connector_id = self._context.get("active_id")
+            connector_id = self.env.context.get("active_id")
             res["connector_id"] = connector_id
             connector = self.env["account.statement.import.api.connector"].browse(
                 connector_id
             )
             import_api = connector.statement_import_api_id
             import_api_id = import_api.id
-        elif self._context.get("active_model") == "account.journal":
-            journal_id = self._context.get("active_id")
+        elif self.env.context.get("active_model") == "account.journal":
+            journal_id = self.env.context.get("active_id")
             journal = self.env["account.journal"].browse(journal_id)
             connector = journal.statement_import_api_account_id.connector_id
             res["connector_id"] = connector.id
