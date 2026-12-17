@@ -34,14 +34,11 @@ class AccountBankStatementAnalyticAccount(models.Model):
         related="statement_import_api_id.company_id", store=True
     )
 
-    _sql_constraints = [
-        (
-            "identifier_statement_import_api_uniq",
-            "unique(identifier, statement_import_api_id)",
-            "This identifier is already used on another bank statement "
-            "analytic account for this statement import API.",
+    _identifier_statement_import_api_uniq = models.UniqueIndex(
+        "(identifier, statement_import_api_id)",
+        "This identifier is already used on another bank statement "
+        "analytic account for this statement import API.",
         )
-    ]
 
     @api.depends("name", "parent_name")
     def _compute_display_name(self):

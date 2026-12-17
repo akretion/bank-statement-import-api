@@ -4,7 +4,7 @@
 
 {
     "name": "Account Statement Import In Invoice API",
-    "version": "18.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Accounting",
     "license": "AGPL-3",
     "summary": "Glue module between account_statement_import_in_invoice "
@@ -15,11 +15,11 @@
     "depends": ["account_statement_import_api", "account_statement_import_in_invoice"],
     "external_dependencies": {"python": ["unidecode"]},
     "data": [
-        "security/ir.model.access.csv",
-        "security/ir_rule.xml",
+        "security/ir.access.csv",
         "views/account_bank_statement_analytic_account.xml",
         "views/account_bank_statement_line.xml",
         "views/account_statement_import_api.xml",
+        "views/account_bank_statement_card.xml",
     ],
     "installable": True,
     "auto_install": True,

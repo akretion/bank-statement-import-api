@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_account_bank_statement_expense_categ_full,Full access on account.bank.statement.expense.categ,account.bank.statement.expense.categ,account.group_account_manager,crud,
+access_account_bank_statement_expense_categ_read,Read access on account.bank.statement.expense.categ,account.bank.statement.expense.categ,account.group_account_invoice,r,
+access_account_bank_statement_card_full,Full access on account.bank.statement.card,account.bank.statement.card,account.group_account_manager,crud,
+access_account_bank_statement_card_read,Read access on account.bank.statement.card,account.bank.statement.card,account.group_account_invoice,r,
+access_account_bank_statement_card_multicompany,Multi-company rule on account.bank.statement.card,account.bank.statement.card,,crud,"[('company_id', 'in', company_ids)]"
+access_account_bank_statement_card_account_full,Full access on account.bank.statement.card.account,account.bank.statement.card.account,account.group_account_manager,crud,
+access_account_bank_statement_card_account_read,Read access on account.bank.statement.card.account,account.bank.statement.card.account,account.group_account_invoice,r,
+access_account_bank_statement_card_account_multicompany,Multi-company rule on account.bank.statement.card.account,account.bank.statement.card.account,,crud,"[('company_id', 'in', company_ids)]"

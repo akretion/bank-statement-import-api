@@ -23,7 +23,6 @@ class AccountBankStatementExpenseCateg(models.Model):
         "account.account",
         string="Account",
         company_dependent=True,
-        domain="[('deprecated', '=', False)]",
     )
     active = fields.Boolean(default=True)
     card_account_ids = fields.One2many(
@@ -32,10 +31,7 @@ class AccountBankStatementExpenseCateg(models.Model):
         string="Card-specific Accounts",
     )
 
-    _sql_constraints = [
-        (
-            "code_service_uniq",
-            "unique(code, service)",
-            "This code already exists for this service.",
+    _code_service_uniq = models.UniqueIndex(
+        "(code, service)",
+        "This code already exists for this service.",
         )
-    ]

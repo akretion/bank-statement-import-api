@@ -4,7 +4,7 @@
 
 {
     "name": "Account Statement Import In Invoice",
-    "version": "18.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Accounting",
     "license": "AGPL-3",
     "summary": "Enrich bank statement lines to allow the creation of vendor bills",
@@ -13,8 +13,7 @@
     "website": "https://github.com/akretion/bank-statement-import-api",
     "depends": ["account_statement_import_base", "account_reconcile_oca"],
     "data": [
-        "security/ir_rule.xml",
-        "security/ir.model.access.csv",
+        "security/ir.access.csv",
         "views/account_bank_statement_expense_categ.xml",
         "views/account_bank_statement_card.xml",
         "views/account_bank_statement_line.xml",

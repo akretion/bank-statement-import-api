@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_account_bank_statement_analytic_account_full,Full access on account.bank.statement.analytic.account,account.bank.statement.analytic.account,account.group_account_manager,crud,
+access_account_bank_statement_analytic_account_read,Read access on account.bank.statement.analytic.account,account.bank.statement.analytic.account,account.group_account_invoice,r,
+access_account_bank_statement_analytic_account_multicompany,Multi-company rule on account.bank.statement.analytic.account,account.bank.statement.analytic.account,,crud,"[('company_id', 'in', company_ids)]"

@@ -122,7 +122,7 @@
         id="account_bank_statement_analytic_account_menu"
         action="account_bank_statement_analytic_account_action"
         groups="analytic.group_analytic_accounting"
-        parent="account.account_banks_menu"
+        parent="account_statement_import_api.account_statement_import_api_config_menu"
         sequence="130"
     />
 

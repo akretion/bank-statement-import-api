@@ -38,15 +38,11 @@ class AccountBankStatementCard(models.Model):
         for card in self:
             card.display_name = card.name or card.code
 
-    _sql_constraints = [
-        (
-            "code_journal_unique",
-            "unique(code, journal_id)",
-            "A card already exists in this journal with the same code.",
-        ),
-        (
-            "name_company_unique",
-            "unique(name, company_id)",
-            "This label is already used on another card in this company.",
-        ),
-    ]
+    _code_journal_unique = models.UniqueIndex(
+        "(code, journal_id)",
+        "A card already exists in this journal with the same code.",
+        )
+    _name_company_unique = models.UniqueIndex(
+        "(name, company_id)",
+        "This label is already used on another card in this company.",
+        )

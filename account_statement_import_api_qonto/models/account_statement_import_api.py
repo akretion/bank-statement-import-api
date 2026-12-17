@@ -6,7 +6,7 @@ import logging
 
 import requests
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 
 from .account_journal import BASE_URL, TIMEOUT
 
@@ -26,7 +26,7 @@ class AccountStatementImportApi(models.Model):
             "login": "field",
             "password": "field",
             "show_analytic_button": True,
-            "instructions": _(
+            "instructions": self.env._(
                 "<p>Go to the web interface of your "
                 '<a href="https://qonto.com/">Qonto</a> account. '
                 "On the left panel, click on <strong>Integrations and "

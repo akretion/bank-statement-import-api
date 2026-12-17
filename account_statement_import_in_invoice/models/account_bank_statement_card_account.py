@@ -25,15 +25,12 @@ class AccountBankStatementCardAccount(models.Model):
     )
     account_id = fields.Many2one(
         "account.account",
-        domain="[('company_ids', 'in', company_id), ('deprecated', '=', False)]",
+        domain="[('company_ids', 'in', company_id)]",
         check_company=True,
         required=True,
     )
 
-    _sql_constraints = [
-        (
-            "categ_card_uniq",
-            "unique(categ_id, card_id)",
-            "This card has already been configured on this expense category.",
+    _categ_card_uniq = models.UniqueIndex(
+        "(categ_id, card_id)",
+        "This card has already been configured on this expense category.",
         )
-    ]

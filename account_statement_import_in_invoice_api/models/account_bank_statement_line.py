@@ -3,7 +3,7 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 
 
 class AccountBankStatementLine(models.Model):
@@ -53,7 +53,7 @@ class AccountBankStatementLine(models.Model):
                 )
             )
             if missing_analytic:
-                message = _(
+                message = self.env._(
                     "The following bank statement analytic account(s) are not "
                     "mapped to an analytic account: %s",
                     ", ".join(missing_analytic.mapped("display_name")),

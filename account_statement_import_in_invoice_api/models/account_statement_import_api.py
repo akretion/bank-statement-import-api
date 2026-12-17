@@ -7,7 +7,7 @@ import logging
 
 from unidecode import unidecode
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 logger = logging.getLogger(__name__)
@@ -70,7 +70,7 @@ class AccountStatementImportApi(models.Model):
             ("amount_type", "=", "percent"),
             ("amount", ">", 0),
             ("unece_type_code", "=", "VAT"),
-            ("unece_categ_code", "=", "S"),
+            ("ubl_cii_tax_category_code", "=", "S"),
         ]
         return domain
 
@@ -175,7 +175,7 @@ class AccountStatementImportApi(models.Model):
                     vals[key] = value.strip()
             if not account_ident:
                 raise UserError(
-                    _(
+                    self.env._(
                         "Missing identifier for bank statement analytic account %s. "
                         "This should never happen.",
                         vals,
@@ -183,7 +183,7 @@ class AccountStatementImportApi(models.Model):
                 )
             if not isinstance(account_ident, str):
                 raise UserError(
-                    _(
+                    self.env._(
                         "Identifier %(ident)s for bank statement analytic "
                         "account %(vals)s must be a string.",
                         ident=account_ident,
@@ -192,7 +192,7 @@ class AccountStatementImportApi(models.Model):
                 )
             if not vals.get("name"):
                 raise UserError(
-                    _(
+                    self.env._(
                         "Missing 'name' for bank statement analytic account %s. This "
                         "should never happen.",
                         vals,
@@ -200,7 +200,7 @@ class AccountStatementImportApi(models.Model):
                 )
             if not vals.get("parent_name"):
                 raise UserError(
-                    _(
+                    self.env._(
                         "Missing 'parent name' for bank statement analytic account %s. "
                         "This should never happen.",
                         vals,
@@ -261,7 +261,7 @@ class AccountStatementImportApi(models.Model):
                     self.display_name,
                 )
                 message_list.append(
-                    _(
+                    self.env._(
                         "%d bank statement analytic accounts created.",
                         len(to_create_vals_list),
                     )
@@ -269,11 +269,11 @@ class AccountStatementImportApi(models.Model):
 
         if write_count:
             message_list.append(
-                _("%d bank statement analytic accounts updated.", write_count)
+                self.env._("%d bank statement analytic accounts updated.", write_count)
             )
         if archive_count:
             message_list.append(
-                _("%d bank statement analytic accounts archived.", archive_count)
+                self.env._("%d bank statement analytic accounts archived.", archive_count)
             )
         action_next = self.env["ir.actions.actions"]._for_xml_id(
             "account_statement_import_api.account_statement_import_api_action"
@@ -290,7 +290,7 @@ class AccountStatementImportApi(models.Model):
             "tag": "display_notification",
             "params": {
                 "type": "success",
-                "title": _("Successful Update"),
+                "title": self.env._("Successful Update"),
                 "message": "\n".join(message_list),
                 "next": action_next,
             },

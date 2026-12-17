@@ -28,7 +28,6 @@ def update_bank_statement_expense_categ(env):
                         [
                             ("code", "=like", f"{account_code}%"),
                             ("company_ids", "in", company.id),
-                            ("deprecated", "=", False),
                         ],
                         limit=1,
                     )

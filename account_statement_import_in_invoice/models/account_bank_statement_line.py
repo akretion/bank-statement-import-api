@@ -6,7 +6,7 @@ import logging
 
 from markupsafe import Markup
 
-from odoo import Command, _, api, fields, models
+from odoo import Command, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools import float_compare
 from odoo.tools.misc import format_amount, format_date
@@ -31,7 +31,7 @@ class AccountBankStatementLine(models.Model):
         precompute=True,
         string="Expense Account",
         check_company=True,
-        domain="[('company_ids', 'in', company_id), ('deprecated', '=', False)]",
+        domain="[('company_ids', 'in', company_id)]",
     )
     in_invoice_analytic_distribution = fields.Json(
         string="Analytic",
@@ -89,13 +89,10 @@ class AccountBankStatementLine(models.Model):
     )
     # in_invoice_country_id = fields.Many2one('res.country')
 
-    _sql_constraints = [
-        (
-            "in_invoice_vat_amount_positive",
-            "CHECK(in_invoice_vat_amount >= 0)",
-            "The value of the field VAT Amount must be always positive.",
+    _in_invoice_vat_amount_positive = models.Constraint(
+        "CHECK(in_invoice_vat_amount >= 0)",
+        "The value of the field VAT Amount must be always positive.",
         )
-    ]
 
     @api.depends("foreign_currency_id", "currency_id")
     def _compute_in_invoice_currency_id(self):
@@ -171,7 +168,7 @@ class AccountBankStatementLine(models.Model):
                 < 0
             ):
                 raise ValidationError(
-                    _(
+                    self.env._(
                         "The VAT rate (%s %%) must be positive.",
                         line.in_invoice_vat_rate,
                     )
@@ -194,7 +191,7 @@ class AccountBankStatementLine(models.Model):
             )
         inv.message_post(
             body=Markup(
-                _(
+                self.env._(
                     "Vendor bill created from the bank statement line "
                     "<a href=# data-oe-model=account.bank.statement.line "
                     "data-oe-id=%(st_line_id)s>%(st_line_name)s</a>",
@@ -267,7 +264,7 @@ class AccountBankStatementLine(models.Model):
     def _in_invoice_post_process(self, invoice):
         cur = self.in_invoice_currency_id
         if not cur:
-            raise UserError(_("Missing invoice currency. This should never happen."))
+            raise UserError(self.env._("Missing invoice currency. This should never happen."))
         if self.foreign_currency_id:
             total = abs(self.amount_currency)
         else:
@@ -276,7 +273,7 @@ class AccountBankStatementLine(models.Model):
         invoice._check_total_amount(total)
         if cur.compare_amounts(invoice.amount_total, total):
             raise UserError(
-                _(
+                self.env._(
                     "Wrong total amount. Transaction total amount: %(trans_total)s. "
                     "Vendor bill/refund total amount: %(invoice_total)s. "
                     "This should never happen.",
@@ -286,14 +283,14 @@ class AccountBankStatementLine(models.Model):
             )
         if cur.compare_amounts(invoice.amount_tax, self.in_invoice_vat_amount):
             raise UserError(
-                _(
+                self.env._(
                     "Wrong tax amount. Maybe the code to force the tax amount didn't work. "
                     "This should never happen."
                 )
             )
         if cur.compare_amounts(ini_vat_amount, invoice.amount_tax):
             invoice.message_post(
-                body=_(
+                body=self.env._(
                     "Total VAT Amount has been forced from %(ini_vat_amount)s "
                     "to %(vat_amount)s.",
                     ini_vat_amount=format_amount(self.env, ini_vat_amount, cur),
@@ -323,7 +320,7 @@ class AccountBankStatementLine(models.Model):
         if not partner:
             if self.in_invoice_card_id:
                 raise UserError(
-                    _(
+                    self.env._(
                         "No partner on the bank statement line, no misc partner "
                         "on bank card '%(card)s' and no misc partner "
                         "on the accounting configuration page of company '%(company)s'.",
@@ -333,7 +330,7 @@ class AccountBankStatementLine(models.Model):
                 )
             else:
                 raise UserError(
-                    _(
+                    self.env._(
                         "No partner on the bank statement line and no misc partner "
                         "on the accounting configuration page of company '%s'.",
                         self.company_id.name,
@@ -344,7 +341,7 @@ class AccountBankStatementLine(models.Model):
         assert vat_compare >= 0
         if vat_compare > 0 and not self.in_invoice_tax_ids:
             raise UserError(
-                _(
+                self.env._(
                     "The VAT amount is not null (%s), so you must select a tax.",
                     format_amount(
                         self.env, self.in_invoice_vat_amount, self.company_currency_id
@@ -367,7 +364,7 @@ class AccountBankStatementLine(models.Model):
         )
         if not journal:
             raise UserError(
-                _("No purchase journal in company '%s'.", self.company_id.name)
+                self.env._("No purchase journal in company '%s'.", self.company_id.name)
             )
         today = fields.Date.context_today(self)
         if (
@@ -375,7 +372,7 @@ class AccountBankStatementLine(models.Model):
             and self.in_invoice_force_invoice_date > today
         ):
             raise UserError(
-                _(
+                self.env._(
                     "The Force Invoice Date (%s) is in the future!",
                     format_date(self.env, self.in_invoice_force_invoice_date),
                 )
