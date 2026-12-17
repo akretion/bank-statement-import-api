@@ -4,10 +4,16 @@
   @author: Alexis de Lattre <alexis.delattre@akretion.com>
   License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 -->
-          <odoo>
+<odoo>
 
-                  <record id="account_statement_import_in_invoice.account_bank_statement_card_menu" model="ir.ui.menu">
-                          <field name="parent_id" ref="account_statement_import_api.account_statement_import_api_config_menu"/>
+                  <record
+        id="account_statement_import_in_invoice.account_bank_statement_card_menu"
+        model="ir.ui.menu"
+    >
+                          <field
+            name="parent_id"
+            ref="account_statement_import_api.account_statement_import_api_config_menu"
+        />
                   </record>
 
           </odoo>

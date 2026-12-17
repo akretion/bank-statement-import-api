@@ -2,11 +2,12 @@
 # @author: Alexis de Lattre <alexis.delattre@akretion.com>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-import logging
 import configparser
+import logging
+
 import pytz
 
-from odoo import _, api, fields, models, tools
+from odoo import api, fields, models, tools
 from odoo.exceptions import UserError, ValidationError
 
 from odoo.addons.base.models.res_partner import _tz_get
@@ -93,11 +94,11 @@ class AccountStatementImportApi(models.Model):
     _name_company_uniq = models.UniqueIndex(
         "(name, company_id)",
         "A bank statement import API already exists with that name is this company.",
-        )
+    )
     _service_user_identifier_uniq = models.UniqueIndex(
         "(service, user_identifier)",
         "This user identifier already exists for this service.",
-        )
+    )
 
     @api.model
     def _get_service_info(self):
@@ -117,18 +118,20 @@ class AccountStatementImportApi(models.Model):
         for rec in self:
             if rec.service:
                 if rec.service not in service2info:
-                    raise ValidationError(_("Service '%s' is unknown.", rec.service))
+                    raise ValidationError(
+                        self.env._("Service '%s' is unknown.", rec.service)
+                    )
                 info = service2info[rec.service]
                 if info.get("login") == "field" and not rec.login:
                     raise ValidationError(
-                        _(
+                        self.env._(
                             "Login or Client ID is required for service '%s'.",
                             info["name"],
                         )
                     )
                 if info.get("password") == "field" and not rec.password:
                     raise ValidationError(
-                        _(
+                        self.env._(
                             "Password or Client Secret is required for service '%s'.",
                             info["name"],
                         )
@@ -179,7 +182,7 @@ class AccountStatementImportApi(models.Model):
         for rec in self:
             if rec.user_identifier_required and rec.user_identifier:
                 raise UserError(
-                    _(
+                    self.env._(
                         "Bank statement import API '%s' has a user identifier. "
                         "You must delete the user before deleting the bank statement "
                         "import API.",
@@ -207,14 +210,14 @@ class AccountStatementImportApi(models.Model):
         srv2label = dict(self._fields["service"]._description_selection(self.env))
         if not crons:
             raise UserError(
-                _(
+                self.env._(
                     "No scheduled action found for service '%s'.",
                     srv2label[self.service],
                 )
             )
         elif len(crons) > 1:
             raise UserError(
-                _(
+                self.env._(
                     "%(cron_count)s scheduled actions were found for "
                     "service '%(service)s'. There should have "
                     "only one scheduled action for each service.",
@@ -271,13 +274,15 @@ class AccountStatementImportApi(models.Model):
             for key, value in parser["account_statement_import_api"].items():
                 if key.startswith(f"{self.service}_"):
                     if key in (f"{self.service}_login", f"{self.service}_password"):
-                        key = key.split('_')[-1]
+                        key = key.split("_")[-1]
                     speedy[key] = value
         for cred in ("login", "password"):
-            if speedy["service_info"].get(cred) == "config_file" and not speedy.get(cred):
+            if speedy["service_info"].get(cred) == "config_file" and not speedy.get(
+                cred
+            ):
                 cred_key = f"{self.service}_{cred}"
                 raise UserError(
-                    _(
+                    self.env._(
                         "Missing key '%(cred_key)s' in the Odoo server configuration file.",
                         cred_key=cred_key,
                     )
@@ -288,7 +293,7 @@ class AccountStatementImportApi(models.Model):
             and not self.sudo().user_identifier
         ):
             raise UserError(
-                _(
+                self.env._(
                     "Missing user identifier on bank statement import API '%s'. "
                     "Click on the button 'Create User'.",
                     self.display_name,
@@ -357,7 +362,7 @@ class AccountStatementImportApi(models.Model):
         method_name = f"_{self.service}_test_api"
         if not hasattr(self, method_name):
             raise UserError(
-                _(
+                self.env._(
                     "The test feature has not been implemented for the '%(service)s' API.",
                     service=speedy["service_info"]["name"],
                 )
@@ -368,7 +373,7 @@ class AccountStatementImportApi(models.Model):
         for log_type, msg in result["logs"]:
             if log_type == "error":
                 raise UserError(
-                    _(
+                    self.env._(
                         "The test of the %(service_name)s API failed. Error: %(msg)s",
                         service_name=speedy["service_info"]["name"],
                         msg=msg,
@@ -378,7 +383,7 @@ class AccountStatementImportApi(models.Model):
             "type": "ir.actions.client",
             "tag": "display_notification",
             "params": {
-                "message": _(
+                "message": self.env._(
                     "Successful connection to the '%(service_name)s' API.",
                     service_name=speedy["service_info"]["name"],
                 ),
@@ -449,13 +454,13 @@ class AccountStatementImportApi(models.Model):
         for log_type, msg in result["logs"]:
             if log_type == "error":
                 raise UserError(
-                    _(
+                    self.env._(
                         "Failed to get API bank accounts. Error: %(msg)s",
                         msg=msg,
                     )
                 )
         if not account_ident2vals:
-            raise UserError(_("No API bank accounts retreived."))
+            raise UserError(self.env._("No API bank accounts retreived."))
         to_create_vals_list = []
         # 1. clean-up, check and replace currency_code by currency_id
         for account_ident, vals in account_ident2vals.items():
@@ -469,14 +474,14 @@ class AccountStatementImportApi(models.Model):
                 vals["account_number"] = vals["account_number"].replace(" ", "")
             if not account_ident:
                 raise UserError(
-                    _(
+                    self.env._(
                         "Missing identifier for API bank account %s. This should never happen.",
                         vals,
                     )
                 )
             if not isinstance(account_ident, str):
                 raise UserError(
-                    _(
+                    self.env._(
                         "Account identifier %(ident)s for API bank account %(vals)s "
                         "must be a string.",
                         ident=account_ident,
@@ -486,7 +491,7 @@ class AccountStatementImportApi(models.Model):
             connector_identifier = vals.get("connector_identifier")
             if connector_identifier and not isinstance(connector_identifier, str):
                 raise UserError(
-                    _(
+                    self.env._(
                         "The field 'connector_identifier' %(connector_identifier)s "
                         "for API bank account vals=%(vals)s ident=%(account_ident)s "
                         "must be a string.",
@@ -503,7 +508,7 @@ class AccountStatementImportApi(models.Model):
                         vals["currency_id"] = speedy["currency_code2id"][currency_code]
             if not vals.get("name"):
                 raise UserError(
-                    _(
+                    self.env._(
                         "Missing 'name' for API bank account %s. This should never happen.",
                         vals,
                     )
@@ -521,7 +526,7 @@ class AccountStatementImportApi(models.Model):
                     and api_account.account_number != vals.get("account_number")
                 ):
                     raise UserError(
-                        _(
+                        self.env._(
                             "API bank account '%(api_account)s' has account number "
                             "'%(cur_account_number)s', but the provider now has a "
                             "different account number '%(new_account_number)s'. "
@@ -604,7 +609,9 @@ class AccountStatementImportApi(models.Model):
                 )
                 speedy["log_obj"]._info_log(result, msg)
                 message_list.append(
-                    _("%d API bank accounts created.", len(to_create_vals_list))
+                    self.env._(
+                        "%d API bank accounts created.", len(to_create_vals_list)
+                    )
                 )
 
         # We also update connector status ; it's important when we close
@@ -612,9 +619,13 @@ class AccountStatementImportApi(models.Model):
         self._connector_status_update(result, speedy)
         speedy["log_obj"]._create_log("update_api_accounts", result, speedy)
         if write_count:
-            message_list.append(_("%d API bank accounts updated.", write_count))
+            message_list.append(
+                self.env._("%d API bank accounts updated.", write_count)
+            )
         if archive_count:
-            message_list.append(_("%d API bank accounts archived.", archive_count))
+            message_list.append(
+                self.env._("%d API bank accounts archived.", archive_count)
+            )
         action_next = self.env["ir.actions.actions"]._for_xml_id(
             "account_statement_import_api.account_statement_import_api_action"
         )
@@ -630,7 +641,7 @@ class AccountStatementImportApi(models.Model):
             "tag": "display_notification",
             "params": {
                 "type": "success",
-                "title": _("Successful Update"),
+                "title": self.env._("Successful Update"),
                 "message": "\n".join(message_list),
                 "next": action_next,
             },

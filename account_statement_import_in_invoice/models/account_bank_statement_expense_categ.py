@@ -34,4 +34,4 @@ class AccountBankStatementExpenseCateg(models.Model):
     _code_service_uniq = models.UniqueIndex(
         "(code, service)",
         "This code already exists for this service.",
-        )
+    )

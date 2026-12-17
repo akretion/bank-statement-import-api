@@ -4,7 +4,7 @@
 
 import logging
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 logger = logging.getLogger(__name__)
@@ -44,7 +44,7 @@ class AccountStatementImportApiCreateUser(models.TransientModel):
         for log_type, msg in result["logs"]:
             if log_type == "error":
                 raise UserError(
-                    _(
+                    self.env._(
                         "Failed to retreive the URL via the '%(service_name)s' API. "
                         "Error: %(msg)s",
                         service_name=speedy["service_info"]["name"],
@@ -53,7 +53,7 @@ class AccountStatementImportApiCreateUser(models.TransientModel):
                 )
         if not vals:
             raise UserError(
-                _(
+                self.env._(
                     "The method %s didn't return anything and didn't generate "
                     "any error. This should never happen.",
                     method_name,
@@ -61,7 +61,7 @@ class AccountStatementImportApiCreateUser(models.TransientModel):
             )
         if not vals.get("user_identifier"):
             raise UserError(
-                _(
+                self.env._(
                     "The method %s didn't return a user identifier and didn't generate "
                     "any error. This should never happen.",
                     method_name,

@@ -8,7 +8,7 @@ import sys
 
 import pytz
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools.misc import format_amount, format_date, format_datetime
 
@@ -118,11 +118,11 @@ class AccountJournal(models.Model):
     _statement_import_api_account_uniq = models.UniqueIndex(
         "(statement_import_api_account_id)",
         "This API bank account is already selected on another journal.",
-        )
+    )
 
     def _get_bank_statements_available_sources(self):
         res = super()._get_bank_statements_available_sources()
-        res.insert(0, ("api", _("API")))
+        res.insert(0, ("api", self.env._("API")))
         return res
 
     @api.depends("type", "bank_statements_source")
@@ -202,7 +202,7 @@ class AccountJournal(models.Model):
                     and not journal.statement_import_api_account_id
                 ):
                     raise ValidationError(
-                        _(
+                        self.env._(
                             "The API Bank Account is not set on journal '%(journal)s' "
                             "which is configured with Bank Feeds set to API and "
                             "Statement Import API '%(import_api)s'.",
@@ -222,7 +222,7 @@ class AccountJournal(models.Model):
                     )
                     if api_account_currency != journal_currency:
                         raise ValidationError(
-                            _(
+                            self.env._(
                                 "The bank journal '%(journal)s' is in currency "
                                 "%(journal_currency)s whereas the API Bank Account "
                                 "is in currency %(api_account_currency)s.",
@@ -241,7 +241,7 @@ class AccountJournal(models.Model):
                         api_account.statement_import_api_id.display_name
                     )
                     raise ValidationError(
-                        _(
+                        self.env._(
                             "The bank journal '%(journal)s' is configured with "
                             "the statement import API '%(statement_import_api)s' "
                             "and the API bank account '%(api_account)s' "
@@ -258,7 +258,7 @@ class AccountJournal(models.Model):
                     and not journal.statement_import_api_start_date
                 ):
                     raise ValidationError(
-                        _(
+                        self.env._(
                             "The bank journal '%(journal)s' is configured with "
                             "Bank Feeds set to API, so you must configure an "
                             "Import Start Date.",
@@ -275,7 +275,7 @@ class AccountJournal(models.Model):
                     < journal.statement_import_api_start_date
                 ):
                     raise ValidationError(
-                        _(
+                        self.env._(
                             "The bank journal '%(journal)s' is configured with "
                             "Import Start Date %(start_date)s, so the "
                             "Last Import Date %(last_success)s cannot be "
@@ -390,7 +390,7 @@ class AccountJournal(models.Model):
             and not self.statement_import_api_start_date
         ):
             raise UserError(
-                _(
+                self.env._(
                     "Import Start Date is not set on journal '%(journal)s'.",
                     journal=self.display_name,
                 )
@@ -679,7 +679,7 @@ class AccountJournal(models.Model):
         import_api = self.statement_import_api_id
         if not import_api:
             raise UserError(
-                _(
+                self.env._(
                     "Journal '%s' is not configured to import bank statements "
                     "via API.",
                     self.display_name,

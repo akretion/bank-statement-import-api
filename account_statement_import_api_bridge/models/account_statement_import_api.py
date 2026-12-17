@@ -6,7 +6,7 @@ import logging
 
 import requests
 
-from odoo import _, api, fields, models, tools
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
 BRIDGE_VERSION = "2025-01-15"
@@ -31,7 +31,7 @@ class AccountStatementImportApi(models.Model):
         "(bridge_external_user_identifier)",
         "This Bridge API external identifier is already used on other "
         "bank statement import API.",
-        )
+    )
 
     def init(self):
         self.env.cr.execute(
@@ -59,7 +59,7 @@ class AccountStatementImportApi(models.Model):
     def _prepare_speedy(self):
         speedy = super()._prepare_speedy()
         if self.service == "bridge":
-            url = speedy.get('bridge_url')
+            url = speedy.get("bridge_url")
             if url:
                 url = url.strip()
                 if url.endswith("/"):

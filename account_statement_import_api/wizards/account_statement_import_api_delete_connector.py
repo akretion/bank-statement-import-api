@@ -4,7 +4,7 @@
 
 import logging
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 logger = logging.getLogger(__name__)
@@ -52,7 +52,7 @@ class AccountStatementImportApiDeleteConnector(models.TransientModel):
         self.ensure_one()
         if not self.confirm:
             raise UserError(
-                _(
+                self.env._(
                     "You must confirm the deletion of the connector or cancel the operation."
                 )
             )
@@ -60,7 +60,7 @@ class AccountStatementImportApiDeleteConnector(models.TransientModel):
         connector = self.connector_id
         if connector.statement_import_api_id != import_api:
             raise UserError(
-                _(
+                self.env._(
                     "Connector %(connector)s is not attached to "
                     "statement import API %(import_api)s.",
                     connector.display_name,
@@ -75,7 +75,7 @@ class AccountStatementImportApiDeleteConnector(models.TransientModel):
         for log_type, msg in result["logs"]:
             if log_type == "error":
                 raise UserError(
-                    _(
+                    self.env._(
                         "Failed to delete the connector '%(connector)s'. "
                         "Error: %(msg)s",
                         connector=connector.display_name,

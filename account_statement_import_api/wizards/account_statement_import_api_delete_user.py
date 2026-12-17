@@ -4,7 +4,7 @@
 
 import logging
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 logger = logging.getLogger(__name__)
@@ -34,7 +34,9 @@ class AccountStatementImportApiDeleteUser(models.TransientModel):
         self.ensure_one()
         if not self.confirm:
             raise UserError(
-                _("You must confirm the deletion of the user or cancel the operation.")
+                self.env._(
+                    "You must confirm the deletion of the user or cancel the operation."
+                )
             )
         import_api = self.statement_import_api_id
         # first, we try to delete API bank accounts
@@ -49,7 +51,7 @@ class AccountStatementImportApiDeleteUser(models.TransientModel):
         for log_type, msg in result["logs"]:
             if log_type == "error":
                 raise UserError(
-                    _(
+                    self.env._(
                         "Failed to retreive the URL via the '%(service_name)s' API. "
                         "Error: %(msg)s",
                         service_name=speedy["service_info"]["name"],

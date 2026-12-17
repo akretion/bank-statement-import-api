@@ -273,7 +273,9 @@ class AccountStatementImportApi(models.Model):
             )
         if archive_count:
             message_list.append(
-                self.env._("%d bank statement analytic accounts archived.", archive_count)
+                self.env._(
+                    "%d bank statement analytic accounts archived.", archive_count
+                )
             )
         action_next = self.env["ir.actions.actions"]._for_xml_id(
             "account_statement_import_api.account_statement_import_api_action"

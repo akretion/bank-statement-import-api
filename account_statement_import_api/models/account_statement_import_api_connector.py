@@ -4,7 +4,7 @@
 
 import logging
 
-from odoo import Command, _, api, fields, models
+from odoo import Command, api, fields, models
 
 logger = logging.getLogger(__name__)
 
@@ -60,23 +60,25 @@ class AccountStatementImportApiConnector(models.Model):
         "(statement_import_api_id, identifier)",
         "This identifier is already used by another connector "
         "of the same statement import API.",
-        )
-        # no unicity on (statement_import_api_id, name) because
-        # the connector is created by code and we don't want to block that
+    )
+    # no unicity on (statement_import_api_id, name) because
+    # the connector is created by code and we don't want to block that
 
     @api.model
     def _selection_sync_status(self):
         """Also used in account.statement.import.api.connector.status"""
         return [
-            ("ok", _("OK")),
-            ("warning", _("Warning")),
-            ("ko", _("Not Working")),
+            ("ok", self.env._("OK")),
+            ("warning", self.env._("Warning")),
+            ("ko", self.env._("Not Working")),
         ]
 
     def _compute_auth_expiry_warn_type(self):
         config_key = "account_statement_import_api.days_before_expiry_warn"
         warn_limit_days = (
-            self.env["ir.config_parameter"].sudo().get_int(config_key, default=DAYS_BEFORE_EXPIRY_WARN)
+            self.env["ir.config_parameter"]
+            .sudo()
+            .get_int(config_key, default=DAYS_BEFORE_EXPIRY_WARN)
         )
         if warn_limit_days < 0:
             warn_limit_days = DAYS_BEFORE_EXPIRY_WARN
@@ -105,11 +107,11 @@ class AccountStatementImportApiConnector(models.Model):
                 delay = (rec.auth_expiry_date - today).days
                 expire_str = False
                 if delay < 0:
-                    expire_str = _("⚠ Expired")
+                    expire_str = self.env._("⚠ Expired")
                 elif delay == 0:
-                    expire_str = _("⚠ Expire today")
+                    expire_str = self.env._("⚠ Expire today")
                 elif delay < 15:
-                    expire_str = _("⚠ Expire in %d days", delay)
+                    expire_str = self.env._("⚠ Expire in %d days", delay)
                 if expire_str:
                     dname = " ".join([dname, expire_str])
             rec.display_name = dname

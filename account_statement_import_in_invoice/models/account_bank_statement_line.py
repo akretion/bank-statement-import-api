@@ -92,7 +92,7 @@ class AccountBankStatementLine(models.Model):
     _in_invoice_vat_amount_positive = models.Constraint(
         "CHECK(in_invoice_vat_amount >= 0)",
         "The value of the field VAT Amount must be always positive.",
-        )
+    )
 
     @api.depends("foreign_currency_id", "currency_id")
     def _compute_in_invoice_currency_id(self):
@@ -264,7 +264,9 @@ class AccountBankStatementLine(models.Model):
     def _in_invoice_post_process(self, invoice):
         cur = self.in_invoice_currency_id
         if not cur:
-            raise UserError(self.env._("Missing invoice currency. This should never happen."))
+            raise UserError(
+                self.env._("Missing invoice currency. This should never happen.")
+            )
         if self.foreign_currency_id:
             total = abs(self.amount_currency)
         else:

@@ -2,7 +2,7 @@
 # @author: Alexis de Lattre <alexis.delattre@akretion.com>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 
 
 class AccountStatementImportApiAccount(models.Model):
@@ -44,7 +44,7 @@ class AccountStatementImportApiAccount(models.Model):
 
     @api.depends("name", "bank_name", "account_number", "currency_id", "active")
     def _compute_display_name(self):
-        inactive = _("inactive")
+        inactive = self.env._("inactive")
         for rec in self:
             name = rec.name
             if rec.bank_name and rec.account_number:

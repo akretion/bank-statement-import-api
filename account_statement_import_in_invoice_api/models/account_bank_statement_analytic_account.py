@@ -38,7 +38,7 @@ class AccountBankStatementAnalyticAccount(models.Model):
         "(identifier, statement_import_api_id)",
         "This identifier is already used on another bank statement "
         "analytic account for this statement import API.",
-        )
+    )
 
     @api.depends("name", "parent_name")
     def _compute_display_name(self):

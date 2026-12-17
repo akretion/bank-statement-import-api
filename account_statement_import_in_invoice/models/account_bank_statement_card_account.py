@@ -33,4 +33,4 @@ class AccountBankStatementCardAccount(models.Model):
     _categ_card_uniq = models.UniqueIndex(
         "(categ_id, card_id)",
         "This card has already been configured on this expense category.",
-        )
+    )

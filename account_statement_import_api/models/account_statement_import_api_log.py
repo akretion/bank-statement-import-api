@@ -5,7 +5,7 @@
 import logging
 from datetime import timedelta
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 
 logger = logging.getLogger(__name__)
 DEFAULT_LOG_VACUUM_DAYS = 600
@@ -87,17 +87,17 @@ class AccountStatementImportApiLog(models.Model):
             elif log.status == "success_warn":
                 warn_log = log
         if fail_log:
-            title = _("Sync failed on %s", fail_log.journal_id.display_name)
-            message = _(
+            title = self.env._("Sync failed on %s", fail_log.journal_id.display_name)
+            message = self.env._(
                 "See failure log on Statement Import API '%s'.",
                 fail_log.statement_import_api_id.display_name,
             )
             ptype = "danger"
         else:
-            title = _("Successful Sync")
+            title = self.env._("Successful Sync")
             if warn_log:
                 ptype = "warning"
-                message = _(
+                message = self.env._(
                     "Sync with warning(s), cf warning log on Statement Import API '%s'.",
                     warn_log.statement_import_api_id.display_name,
                 )
@@ -106,13 +106,15 @@ class AccountStatementImportApiLog(models.Model):
                 updated_line_count = sum([log.updated_line_count for log in self])
                 ptype = "success"
                 if new_line_count > 1:
-                    message = _("%s bank statement lines created.", new_line_count)
+                    message = self.env._(
+                        "%s bank statement lines created.", new_line_count
+                    )
                 elif new_line_count == 1:
-                    message = _("1 bank statement line created.")
+                    message = self.env._("1 bank statement line created.")
                 else:
-                    message = _("No new bank statement lines.")
+                    message = self.env._("No new bank statement lines.")
                 if updated_line_count:
-                    message += " " + _("%s updated.", updated_line_count)
+                    message += " " + self.env._("%s updated.", updated_line_count)
 
         action = {
             "type": "ir.actions.client",

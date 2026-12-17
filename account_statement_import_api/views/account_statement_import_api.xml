@@ -239,9 +239,12 @@
         >{'import_api_main_view': True, 'active_test': False}</field>
     </record>
 
-    <menuitem id="account_statement_import_api_config_menu"
-            name="Bank Statement Import"
-            parent="account.menu_finance_configuration" sequence="35"/>
+    <menuitem
+        id="account_statement_import_api_config_menu"
+        name="Bank Statement Import"
+        parent="account.menu_finance_configuration"
+        sequence="35"
+    />
 
     <menuitem
         id="account_statement_import_api_menu"

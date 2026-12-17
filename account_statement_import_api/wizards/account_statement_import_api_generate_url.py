@@ -2,7 +2,7 @@
 # @author: Alexis de Lattre <alexis.delattre@akretion.com>
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 
@@ -88,14 +88,14 @@ class AccountStatementImportApiGenerateUrl(models.TransientModel):
         method = getattr(import_api, method_name)
         if self.connector_required:
             if not self.connector_id:
-                raise UserError(_("You must select a Bank Connector."))
+                raise UserError(self.env._("You must select a Bank Connector."))
             url = method(self.connector_id, result, speedy)
         else:
             url = method(result, speedy)
         for log_type, msg in result["logs"]:
             if log_type == "error":
                 raise UserError(
-                    _(
+                    self.env._(
                         "Failed to retreive the URL via the '%(service_name)s' API. "
                         "Error: %(msg)s",
                         service_name=speedy["service_info"]["name"],
